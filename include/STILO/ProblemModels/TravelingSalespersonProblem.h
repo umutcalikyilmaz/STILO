@@ -9,7 +9,7 @@ namespace STILO
 
         TravelingSalespersonProblem(const TravelingSalespersonProblem& original);
     
-        TravelingSalespersonProblem(int cityCount, const Matrix<double>& distances);
+        TravelingSalespersonProblem(int cityCount, const std::vector<std::vector<double>>& distances);
 
         TravelingSalespersonProblem(int cityCount, ProbabilityDistribution distanceDistribution,
             double distributionParameter1, double distributionParameter2);	

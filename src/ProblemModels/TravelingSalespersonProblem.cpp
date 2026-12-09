@@ -94,7 +94,7 @@ namespace STILO
 		  blist_(original.stateCount)	{ }
 
 	TravelingSalespersonProblem::TravelingSalespersonProblem(int cityCount,
-		const Matrix<double>& distances) 
+		const std::vector<std::vector<double>>& distances) 
 		: Problem(cityCount - 1, cityCount - 1, SolutionSpaceType::Permutation),
 		  cityCount_(cityCount),
 		  distances_(distances),

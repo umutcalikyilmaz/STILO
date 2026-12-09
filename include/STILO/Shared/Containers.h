@@ -1,6 +1,7 @@
 #pragma once
 #include <span>
 #include <vector>
+#include "STILO/Shared/Exceptions.h"
 
 namespace STILO
 {
@@ -17,6 +18,26 @@ namespace STILO
             : rowCount_(original.rowCount_),
               columnCount_(original.columnCount_),
               data_(original.data_) { }
+
+        Matrix(const std::vector<std::vector<T>>& data)
+            : rowCount_(data.size()),
+              columnCount_(data[0].size())
+        {
+            data_.reserve(rowCount_ * columnCount_);
+
+            for(auto& v : data)
+            {
+                if(v.size() != columnCount_)
+                {
+                    throw InvalidParameterException((char*)"Invalid data");
+                }
+
+                for(T t : v)
+                {
+                    data_.emplace_back(t);
+                }
+            }
+        }              
 
         Matrix(int rowCount, int columnCount)
             : rowCount_(rowCount),

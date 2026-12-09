@@ -238,7 +238,7 @@ namespace STILO
         int m;
         double opt = -1;
         std::vector<double> lengths;
-        std::unique_ptr<Matrix<uint8_t>> conflicts;
+        std::vector<std::vector<uint8_t>> conflicts;
 
         while (std::getline(file, line))
         {
@@ -253,7 +253,13 @@ namespace STILO
                     if(line[i] == ' ')
                     {
                         n = std::stoi(line.substr(2, i - 2));
-                        conflicts = std::make_unique<Matrix<uint8_t>>(n, n);
+                        conflicts.resize(n);
+
+                        for(int i = 0; i < n; i++)
+                        {
+                            conflicts[i].resize(n);
+                        }
+
                         cur = i + 1;
                         break;
                     }
@@ -278,7 +284,7 @@ namespace STILO
 
                     for(int i = 0; i < n; i++)
                     {
-                        conflicts->getRow(rc)[i] = line[cc] == '1' ? 1 : 0;                        
+                        conflicts[rc][i] = line[cc] == '1' ? 1 : 0;                        
                         cc += 2;
                     }
                 }
@@ -288,7 +294,7 @@ namespace STILO
         }       
 
         lastProbemType_ = ProblemType::TransactionScheduling;
-        return std::make_tuple(std::make_unique<TransactionSchedulingProblem>(n, m, lengths, *conflicts),
+        return std::make_tuple(std::make_unique<TransactionSchedulingProblem>(n, m, lengths, conflicts),
             instanceName, opt);
     }
 
@@ -298,7 +304,7 @@ namespace STILO
         std::string line;
         int cn;
         double opt = -1;
-        std::unique_ptr<Matrix<double>> distances; 
+        std::vector<std::vector<double>> distances; 
         std::vector<double> xcoordinates;
         std::vector<double> ycoordinates;
 
@@ -345,20 +351,24 @@ namespace STILO
             }
         }
 
-        distances = std::make_unique<Matrix<double>>(cn, cn);
+        distances.resize(cn);
 
         for(int i = 0; i < cn; i++)
         {
-            auto distancesRow = distances->getRow(i);
+            distances.resize(cn);
+        }
+
+        for(int i = 0; i < cn; i++)
+        {
 
             for(int j = 0; j < cn; j++)
             {
-                distancesRow[j] = sqrt(pow(xcoordinates[i] - xcoordinates[j], 2) + pow(ycoordinates[i] - ycoordinates[j], 2));
+                distances[i][j] = sqrt(pow(xcoordinates[i] - xcoordinates[j], 2) + pow(ycoordinates[i] - ycoordinates[j], 2));
             }
         }
 
         lastProbemType_ = ProblemType::TravelingSalesperson;
-        return std::make_tuple(std::make_unique<TravelingSalespersonProblem>(cn, *distances), instanceName, opt);
+        return std::make_tuple(std::make_unique<TravelingSalespersonProblem>(cn, distances), instanceName, opt);
     }
 
     std::tuple<std::unique_ptr<Problem>, std::string, double> InstanceReader::readWMCP(std::fstream& file,

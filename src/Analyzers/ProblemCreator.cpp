@@ -109,7 +109,7 @@ namespace STILO
         int pos = 0;
         int size = line.length();
         std::vector<double> lengths;
-        Matrix<uint8_t> conflicts(jobCount, jobCount);
+        std::vector<std::vector<uint8_t>> conflicts(jobCount);
 
         for(int i = 0; i < jobCount; i++)
         {
@@ -117,7 +117,9 @@ namespace STILO
         }
 
         for(int i = 0; i < jobCount; i++)
-        {            
+        {          
+            conflicts.resize(jobCount);
+              
             for(int j = 0; j < jobCount; j++)
             {
                 if(i == jobCount - 1 && j == jobCount - 1)
@@ -165,10 +167,12 @@ namespace STILO
     {
         int pos = 0;
         int size = line.length();
-        Matrix<double> distances(cityCount, cityCount);
+        std::vector<std::vector<double>> distances(cityCount);
 
         for(int i = 0; i < cityCount; i++)
         {
+            distances.resize(cityCount);
+
             for(int j = 0; j < cityCount; j++)
             {
                 if(i == cityCount - 1 && j == cityCount - 1)

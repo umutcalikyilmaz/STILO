@@ -10,7 +10,7 @@ namespace STILO
         TransactionSchedulingProblem(const TransactionSchedulingProblem& original);
 
         TransactionSchedulingProblem(int jobCount, int machineCount, const std::vector<double>& lengths,
-            const Matrix<uint8_t>& conflicts);
+            const std::vector<std::vector<uint8_t>>& conflicts);
 
 		TransactionSchedulingProblem(int jobCount, int machineCount, double conflictPropensity,
             ProbabilityDistribution lengthDistribution, double distributionParameter1,

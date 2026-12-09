@@ -62,7 +62,7 @@ namespace STILO
           blist_(original.stateCount) { }
 
     TransactionSchedulingProblem::TransactionSchedulingProblem(int jobCount, int machineCount,
-        const std::vector<double>& lengths, const Matrix<uint8_t>& conflicts)
+        const std::vector<double>& lengths, const std::vector<std::vector<uint8_t>>& conflicts)
         : Problem(jobCount, jobCount, SolutionSpaceType::Permutation),
           machineCount_(machineCount),
           lengths_(lengths),
