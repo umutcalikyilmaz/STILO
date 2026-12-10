@@ -260,7 +260,7 @@ input.timeLimit = timeLimit;        // std::chrono::milliseconds
 input.GAConfig.selectionOperator = selectionOperator;                         // STILO::SelectionOperator (enum)
 input.GAConfig.cycleCrossoverCoefficient = cycleCrossoverCoefficient;         // double
 input.GAConfig.kpointCrossoverCoefficient = kpointCrossoverCoefficient;       // double      
-input.GAConfig.PMXCrossoverCoefficient = PMXCrossoverConstant;                // double
+input.GAConfig.PMXCrossoverCoefficient = PMXCrossoverCoefficient;             // double
 input.GAConfig.OXCrossoverCoefficient = OXCrossoverCoefficient;               // double
 input.GAConfig.uniformCrossoverCoefficient = uniformCrossoverCoefficient;     // double
 input.GAConfig.pointMutationCoefficient = pointMutationCoefficient;           // double
@@ -361,7 +361,7 @@ input.SAConfigurations.maximumNeighborhoodSizes.insert(3);
 syntheticAnalyzer.analyze(input);
 ```
 
-Here, `analyze()` does not return the analysis results directly. Instead, the results are written to CSV files in `~/.STILO/synthetic/analysis`. A separate file is created for each pair of problem configuration and solver. Each file contains the results and the hyperparameters of the best configurations identified for each time limit.
+Here, `analyze()` does not return the analysis results directly. Instead, the results are written to CSV files in `~/.stilo/synthetic/analysis`. A separate file is created for each pair of problem configuration and solver. Each file contains the results and the hyperparameters of the best configurations identified for each time limit.
 
 #### Configuration Analysis using Predefined Instances
 
